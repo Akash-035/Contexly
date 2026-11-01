@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Contextly frontend
 
-## Getting Started
+A Next.js client for the existing Contextly Express API.
 
-First, run the development server:
+## Run locally
 
-```bash
+From this directory:
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3001. Run the API separately from `../server` with `npm run dev` on port 8081.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Set `NEXT_PUBLIC_API_URL=http://localhost:8081` in `.env.local` if needed. Copy `.env.example` as a starting point. See [local setup and OAuth configuration](../docs/frontend-setup.md) for server origins, callback registration, and importer prerequisites.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
+```sh
+npm test
+npx playwright install chromium
+npm run test:browser
+npx tsc --noEmit
+npm run build
+npm run lint
+```
 
-To learn more about Next.js, take a look at the following resources:
+The unit and browser suites use controlled responses for repeatable frontend verification. They do not prove Google account login, PostgreSQL persistence, Cloudinary upload, Firecrawl imports, YouTube transcripts, or Inngest indexing. See [verification and remaining work](../docs/frontend-verification.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app`: routes and layouts.
+- `components/features`: authentication, workspace management, source library, and reader.
+- `components/ui`: existing shared UI primitives.
+- `lib/api`: cookie-based API helper, errors, domain types, scoped query keys.
+- `hooks/use-workspaces.ts` and `hooks/use-sources.ts`: query hooks and processing polling.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sources render as safe plain text, including Markdown. Open a workspace, select **Chat**, and start a conversation to ask about sources marked Ready. Answers show links to relevant sources and conversations remain available after refresh. Artifact generation and memory management are not yet exposed in the frontend.
