@@ -1,5 +1,5 @@
 export const API_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8081"
+  process.env.NEXT_PUBLIC_API_URL ?? (process.env.NODE_ENV === "production" ? "" : "http://localhost:8081")
 ).replace(/\/$/, "");
 export const SESSION_EXPIRED_EVENT = "contextly:session-expired";
 

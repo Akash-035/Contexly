@@ -48,7 +48,7 @@ export function SignIn() {
       <main className="mx-auto grid min-h-[75svh] max-w-6xl items-center gap-16 px-6 py-12 lg:grid-cols-2 lg:px-12">
         <section className="max-w-lg">
           <p className="mb-5 text-xs font-medium uppercase tracking-[.2em] text-primary">
-            Your personal learning space
+            Private beta · By invitation
           </p>
           <h1 className="text-4xl leading-tight font-medium tracking-[-.045em] sm:text-6xl">
             A little clarity.
@@ -76,7 +76,7 @@ export function SignIn() {
                       error ||
                       new ApiError(
                         400,
-                        "Sign-in was not completed. Please try again.",
+                        "Sign-in was not completed. Contextly is invite-only; use an invited Google account.",
                       )
                     }
                   />
@@ -91,7 +91,7 @@ export function SignIn() {
                   <ArrowRight size={18} />
                 </Button>
                 <p className="mt-4 text-xs leading-5 text-muted-foreground">
-                  Your sources stay in your own workspaces.
+                  Use your invited Google email. Access is limited to approved beta members.
                 </p>
               </>
             )}
