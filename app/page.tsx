@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { Landing } from "@/components/features/landing";
 export default function Home() {
-  redirect("/workspaces");
+  return <Landing />;
 }
